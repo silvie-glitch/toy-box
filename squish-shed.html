@@ -833,7 +833,7 @@ const hairs={
     while(H_.length<order.length&&tries<800){tries++;const type=order[H_.length],T=this.TYPES[type],E=this.W_(rand(8,92),rand(18,82));if(!this.inSkin(E.x,E.y))continue;
       let ok=true;for(let a=0;a<6;a++)if(!this.inSkin(E.x+Math.cos(a)*14,E.y+Math.sin(a)*14))ok=false;if(!ok)continue;
       if(H_.some(h=>Math.hypot(h.E.x-E.x,h.E.y-E.y)<this.k*14))continue;
-      const pts=[{x:E.x,y:E.y}],Lt=rand(T.len[0],T.len[1])*sc;let curl=(Math.random()<.5?-1:1)*rand(T.curl[0],T.curl[1]),a=rand(6.283),x=E.x,y=E.y,L=0,it=0;
+      const pts=[{x:E.x,y:E.y}],Lt=rand(T.len[0],T.len[1])*sc*(type==='endless'&&W<600?.45:1);let curl=(Math.random()<.5?-1:1)*rand(T.curl[0],T.curl[1]),a=rand(6.283),x=E.x,y=E.y,L=0,it=0;
       while(L<Lt&&it<5000){it++;if(type==='endless'&&Math.random()<.01)curl=-curl;a+=curl*(1+L/Math.min(Lt,180)*T.grow*(type==='endless'?.2:1));const nx=x+Math.cos(a)*3,ny=y+Math.sin(a)*3;
         if(!this.inSkin(nx,ny)){a+=.8*Math.sign(curl||1);continue;}x=nx;y=ny;L+=3;pts.push({x,y});}
       if(L<50)continue;H_.push({type,T,E,pts,Lt:L,L:0,chain:null,st:'in',pus:type==='root'||(type==='curly'&&!H_.some(h=>h.type==='curly'))});}
