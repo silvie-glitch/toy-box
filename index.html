@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Toy Box</title>
+<meta name="description" content="Two little toys to play in your browser: squirt whipped cream, and squish, slice and pop in the ASMR shed.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --blue: #245fff; --pink: #fe1658; --ink: #171717; --paper: #fafafa; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--ink); color: var(--paper); font: 500 17px/1.45 "Inter Tight", "Helvetica Neue", Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+  main { max-width: 960px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0px)) 18px calc(32px + env(safe-area-inset-bottom, 0px)); }
+  h1 { font-size: clamp(40px, 9vw, 72px); line-height: 1; margin: 8px 0 10px; letter-spacing: -0.02em; }
+  .lead { margin: 0 0 28px; color: #c9c9c9; max-width: 36em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+  a.card { display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; padding: 22px; border-radius: 22px; color: var(--paper); text-decoration: none; position: relative; overflow: hidden; }
+  a.card:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+  .cream { background: var(--blue); }
+  .squish { background: #262626; }
+  .card h2 { margin: 0 0 6px; font-size: 32px; line-height: 1.05; }
+  .card p { margin: 0 0 16px; color: rgba(250, 250, 250, 0.85); }
+  .play { align-self: flex-start; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 12px 22px; font-weight: 700; }
+  .squish .play { background: var(--pink); color: var(--paper); }
+  /* little drawn scenes */
+  .art { position: relative; height: 150px; margin: 0 0 14px; flex: none; }
+  .can { position: absolute; right: 22%; top: 14%; width: 74px; height: 128px; border-radius: 12px; background: var(--pink); transform: rotate(-24deg); box-shadow: inset 0 -16px 0 #171717; }
+  .can::before { content: ""; position: absolute; left: 12px; right: 12px; top: -18px; height: 22px; border-radius: 8px 8px 0 0; background: #d8d8d8; }
+  .swirl { position: absolute; left: 22%; bottom: 0; width: 120px; height: 70px; border-radius: 60px 60px 18px 18px; background: #f3efe8; box-shadow: 0 -22px 0 -8px #f3efe8, 0 -40px 0 -22px #f3efe8; }
+  .leaf { position: absolute; left: 50%; top: 18%; width: 170px; height: 110px; transform: translateX(-50%) skewX(-12deg); border-radius: 60px 18px 60px 18px; background: var(--pink); }
+  .bubble { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: rgba(250, 250, 250, 0.18); }
+  footer { margin-top: 26px; color: #9a9a9a; font-size: 14px; }
+  @media (hover: hover) { a.card { transition: transform 0.2s cubic-bezier(.2,.7,.2,1); } a.card:hover { transform: translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Toy Box</h1>
+  <p class="lead">Two little toys to play in your browser, on a phone or a computer. Turn the sound on.</p>
+  <div class="grid">
+    <a class="card cream" href="squirty-cream.html">
+      <div class="art" aria-hidden="true"><div class="can"></div><div class="swirl"></div></div>
+      <h2>Squirty Cream</h2>
+      <p>Hold and drag the can to squirt whipped cream. Mix flavours, or top a hot chocolate.</p>
+      <span class="play">Play</span>
+    </a>
+    <a class="card squish" href="squish-shed.html">
+      <div class="art" aria-hidden="true"><div class="leaf"></div><div class="bubble" style="left:14%;top:62%"></div><div class="bubble" style="left:78%;top:20%"></div><div class="bubble" style="left:70%;top:66%;width:18px;height:18px"></div></div>
+      <h2>Squish Shed</h2>
+      <p>Satisfying ASMR toys: slice soap, pop bubbles and pimples, pull hairs, scrape wax.</p>
+      <span class="play">Play</span>
+    </a>
+  </div>
+  <footer>Works best in Safari or Chrome. On a phone, the tools sit just above your fingertip so you can see what you're doing.</footer>
+</main>
+</body>
+</html>
