@@ -944,7 +944,7 @@ const toenail={
         dg.restore();return d;};
       this.dirtFull=mkD();const dm=mkD(),dmg=dm.getContext('2d');dmg.globalCompositeOperation='destination-out';dmg.setTransform(sc,0,0,sc,0,-LEAF_Y*sc);dmg.fill(P);this.dirtMain=dm;}
     this.nailSpr=nail;this.foldC={u:this.rEdge(63)+2.6,v:63};const e1=this.rEdge(42),e2=this.rEdge(84);this.foldAng=Math.atan2((84-42)*this.k,(e2-e1)*this.k);this.nrm={x:Math.sin(this.foldAng),y:-Math.cos(this.foldAng)};
-    this.reset();
+    if(!this.step)this.reset();   // keep the step you're on when the screen changes size
   },
   W_(u,v){return{x:this.nx0+u*this.k,y:this.ny0+(v-LEAF_Y)*this.k};},
   V_(x,y){return{u:(x-this.nx0)/this.k,v:(y-this.ny0)/this.k+LEAF_Y};},
@@ -1421,7 +1421,9 @@ function drawFinger(g){if(!FG.on||!FG.lift)return;const tx=FG.x,ty=Math.max(4,FG
     g.strokeStyle='rgba(250,250,250,.9)';g.lineWidth=2.5;g.beginPath();g.arc(lx,ly,R,0,7);g.stroke();
     g.strokeStyle='rgba(250,250,250,.5)';g.lineWidth=1;g.beginPath();g.moveTo(lx-6,ly);g.lineTo(lx+6,ly);g.moveTo(lx,ly-6);g.lineTo(lx,ly+6);g.stroke();}
   g.restore();}
-function resize(){const r=stage.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);if(cur){P.length=0;cur.layout();}}
+const LAY={w:0,h:0};
+function resize(){const r=stage.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);if(cur){const minor=LAY.w&&Math.abs(W-LAY.w)<2&&Math.abs(H-LAY.h)<Math.max(160,LAY.h*.22);if(!minor||cur===soap){P.length=0;cur.layout();LAY.w=W;LAY.h=H;}}}
+// the size the current toy was laid out for: small height changes (phone toolbars) keep the toy as it is, mid-step
 let rzT=0;new ResizeObserver(()=>{clearTimeout(rzT);rzT=setTimeout(resize,60);}).observe(stage);
 // on a phone your finger covers whatever is under it, so toys that use a tool (tweezers, scalpel, knife, scraper, spout)
 // put the tool's tip LIFT px above the finger; the tip does the work, the finger stays below it, out of the way
